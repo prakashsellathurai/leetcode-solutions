@@ -1,0 +1,114 @@
+# 0162-find-peak-element
+
+
+Try it on <a href='https://leetcode.com/problems/0162-find-peak-element'>leetcode</a>
+
+## Description
+<div class="description">
+<p>A peak element is an element that is strictly greater than its neighbors.</p>
+
+<p>Given a <strong>0-indexed</strong> integer array <code>nums</code>, find a peak element, and return its index. If the array contains multiple peaks, return the index to <strong>any of the peaks</strong>.</p>
+
+<p>You may imagine that <code>nums[-1] = nums[n] = -&infin;</code>. In other words, an element is always considered to be strictly greater than a neighbor that is outside the array.</p>
+
+<p>You must write an algorithm that runs in <code>O(log n)</code> time.</p>
+
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
+
+<pre>
+<strong>Input:</strong> nums = [1,2,3,1]
+<strong>Output:</strong> 2
+<strong>Explanation:</strong> 3 is a peak element and your function should return the index number 2.</pre>
+
+<p><strong class="example">Example 2:</strong></p>
+
+<pre>
+<strong>Input:</strong> nums = [1,2,1,3,5,6,4]
+<strong>Output:</strong> 5
+<strong>Explanation:</strong> Your function can return either index number 1 where the peak element is 2, or index number 5 where the peak element is 6.</pre>
+
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
+
+<ul>
+	<li><code>1 &lt;= nums.length &lt;= 1000</code></li>
+	<li><code>-2<sup>31</sup> &lt;= nums[i] &lt;= 2<sup>31</sup> - 1</code></li>
+	<li><code>nums[i] != nums[i + 1]</code> for all valid <code>i</code>.</li>
+</ul>
+
+</div>
+
+## Solution(Python)
+```Python
+class Solution:
+    def findPeakElement(self, nums: List[int]) -> int:
+        return self.binarySearch(nums)
+    # Three case
+    # ascending compare nums[i+1] > nums[i] and finally return last
+    # descending compare nums[i] > nums[i+1]
+    # in midde=le  nums[i] > nums[i+1] until then return
+    # Time complexity: O(m)
+    # Space complexity: O(1)
+    def linearSearch(self, nums: List[int]) -> int:
+        n = len(nums)
+        for i in range(n-1):
+            if nums[i] > nums[i+1]:
+                return i
+        return n - 1
+
+    # descending -> nums[mid] < nums[mid-1]  
+    # ascending -> nums[mid] > nums[mid - 1]
+    # Time complexity: O(logn)
+    # Space complexity: O(1)
+    def binarySearch(self, nums: List[int]) -> int:
+        n = len(nums)
+        l,r = 0, n - 1
+
+        while l < r:
+            mid = l + (r - l ) // 2
+            if nums[mid] < nums[mid + 1]:
+                l = mid + 1
+            else:
+                r = mid
+        return l  
+
+```
+
+
+## Dry Run
+
+<iframe src="dryrun/" style="width:100%;height:600px;border:1px solid #ddd;border-radius:8px;overflow:hidden;" loading="lazy" sandbox="allow-scripts" title="Interactive Dry Run"></iframe>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "QAPage",
+  "mainEntity": {
+    "@type": "Question",
+    "name": "162. Find Peak Element",
+    "text": "A peak element is an element that is strictly greater than its neighbors.\nGiven a 0-indexed integer array nums, find a peak element, and return its index. If the array contains multiple peaks, return the index to any of the peaks.\nYou may imagine that nums[-1] = nums[n] = -\u221e. In other words, an element is always considered to be strictly greater than a neighbor that is outside the array.\nYou must write an algorithm that runs in O(log n) time.\n\u00a0\nExample 1:\n\nInput: nums = [1,2,3,1]\nOutput: 2\nExplanation: 3 is a peak element and your function should return the index number 2.\nExample 2:\n\nInput: nums = [1,2,1,3,5,6,4]\nOutput: 5\nExplanation: Your function can return either index number 1 where the peak element is 2, or index number 5 where the peak element is 6.\n\u00a0\nConstraints:\n\n1 <= nums.length <= 1000\n-231 <= nums[i] <= 231 - 1\nnums[i] != nums[i + 1] for all valid i.\n\n",
+    "url": "https://leetcode.com/problems/0162-find-peak-element",
+    "answerCount": 1,
+    "datePublished": "2026-11-25T19:28:17+05:30",
+    "author": {
+      "@type": "Organization",
+      "name": "LeetCode",
+      "url": "https://leetcode.com"
+    },
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "class Solution:\n    def findPeakElement(self, nums: List[int]) -> int:\n        return self.binarySearch(nums)\n    # Three case\n    # ascending compare nums[i+1] > nums[i] and finally return last\n    # descending compare nums[i] > nums[i+1]\n    # in midde=le  nums[i] > nums[i+1] until then return\n    # Time complexity: O(m)\n    # Space complexity: O(1)\n    def linearSearch(self, nums: List[int]) -> int:\n        n = len(nums)\n        for i in range(n-1):\n            if nums[i] > nums[i+1]:\n                return i\n        return n - 1\n\n    # descending -> nums[mid] < nums[mid-1]  \n    # ascending -> nums[mid] > nums[mid - 1]\n    # Time complexity: O(logn)\n    # Space complexity: O(1)\n    def binarySearch(self, nums: List[int]) -> int:\n        n = len(nums)\n        l,r = 0, n - 1\n\n        while l < r:\n            mid = l + (r - l ) // 2\n            if nums[mid] < nums[mid + 1]:\n                l = mid + 1\n            else:\n                r = mid\n        return l  \n",
+      "url": "https://prakashsellathurai.com/leetcode-solutions/problems/0162-find-peak-element/",
+      "datePublished": "2026-11-25T19:28:17+05:30",
+      "upvoteCount": 0,
+      "author": {
+        "@type": "Person",
+        "name": "Prakash Sellathurai",
+        "url": "https://github.com/prakashsellathurai"
+      }
+    }
+  }
+}
+</script>

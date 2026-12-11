@@ -1,0 +1,116 @@
+# 0034-find-first-and-last-position-of-element-in-sorted-array
+
+
+Try it on <a href='https://leetcode.com/problems/0034-find-first-and-last-position-of-element-in-sorted-array'>leetcode</a>
+
+## Description
+<div class="description">
+<p>Given an array of integers <code>nums</code> sorted in non-decreasing order, find the starting and ending position of a given <code>target</code> value.</p>
+
+<p>If <code>target</code> is not found in the array, return <code>[-1, -1]</code>.</p>
+
+<p>You must&nbsp;write an algorithm with&nbsp;<code>O(log n)</code> runtime complexity.</p>
+
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
+<pre><strong>Input:</strong> nums = [5,7,7,8,8,10], target = 8
+<strong>Output:</strong> [3,4]
+</pre><p><strong class="example">Example 2:</strong></p>
+<pre><strong>Input:</strong> nums = [5,7,7,8,8,10], target = 6
+<strong>Output:</strong> [-1,-1]
+</pre><p><strong class="example">Example 3:</strong></p>
+<pre><strong>Input:</strong> nums = [], target = 0
+<strong>Output:</strong> [-1,-1]
+</pre>
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
+
+<ul>
+	<li><code>0 &lt;= nums.length &lt;= 10<sup>5</sup></code></li>
+	<li><code>-10<sup>9</sup>&nbsp;&lt;= nums[i]&nbsp;&lt;= 10<sup>9</sup></code></li>
+	<li><code>nums</code> is a non-decreasing array.</li>
+	<li><code>-10<sup>9</sup>&nbsp;&lt;= target&nbsp;&lt;= 10<sup>9</sup></code></li>
+</ul>
+
+</div>
+
+## Solution(Python)
+```Python
+class Solution:
+    def searchRange(self, nums: list[int], target: int) -> list[int]:
+        # l r 
+        # if mid < taget l = mid + 1
+        #    r = mid - 1
+        # nums = [5,7,7,8,8,8,10], target = 8
+        # l = 0 r r= 6
+        #   mid = 3  8 
+        #   mid == mid +1:
+        # 
+        #use l and r to track the /serach the pos fof first an last 
+        # 
+        #  on top of standard binary serach 
+        first,last = -1, -1
+        n = len(nums)
+        if n == 1:
+            return [0,0] if nums[0] == target else [first, last]
+        def binarySerach(isfirst):
+            l = 0
+            r = n - 1
+            found = -1
+            while l <= r:
+                mid = (l+r) // 2
+
+                if nums[mid] == target:
+                    found = mid
+                    if isfirst:
+                        r = mid - 1
+                    else:
+                        l = mid +1
+                elif nums[mid] > target:
+                    r = mid - 1
+                else:
+                    l = mid +1
+            return found
+        
+        first = binarySerach(True)
+        last = binarySerach(False)
+        return [first, last]
+```
+
+
+## Dry Run
+
+<iframe src="dryrun/" style="width:100%;height:600px;border:1px solid #ddd;border-radius:8px;overflow:hidden;" loading="lazy" sandbox="allow-scripts" title="Interactive Dry Run"></iframe>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "QAPage",
+  "mainEntity": {
+    "@type": "Question",
+    "name": "34. Find First and Last Position of Element in Sorted Array",
+    "text": "Given an array of integers nums sorted in non-decreasing order, find the starting and ending position of a given target value.\nIf target is not found in the array, return [-1, -1].\nYou must\u00a0write an algorithm with\u00a0O(log n) runtime complexity.\n\u00a0\nExample 1:\nInput: nums = [5,7,7,8,8,10], target = 8\nOutput: [3,4]\nExample 2:\nInput: nums = [5,7,7,8,8,10], target = 6\nOutput: [-1,-1]\nExample 3:\nInput: nums = [], target = 0\nOutput: [-1,-1]\n\n\u00a0\nConstraints:\n\n0 <= nums.length <= 105\n-109\u00a0<= nums[i]\u00a0<= 109\nnums is a non-decreasing array.\n-109\u00a0<= target\u00a0<= 109\n\n",
+    "url": "https://leetcode.com/problems/0034-find-first-and-last-position-of-element-in-sorted-array",
+    "answerCount": 1,
+    "datePublished": "2026-11-27T11:25:28+05:30",
+    "author": {
+      "@type": "Organization",
+      "name": "LeetCode",
+      "url": "https://leetcode.com"
+    },
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "class Solution:\n    def searchRange(self, nums: list[int], target: int) -> list[int]:\n        # l r \n        # if mid < taget l = mid + 1\n        #    r = mid - 1\n        # nums = [5,7,7,8,8,8,10], target = 8\n        # l = 0 r r= 6\n        #   mid = 3  8 \n        #   mid == mid +1:\n        # \n        #use l and r to track the /serach the pos fof first an last \n        # \n        #  on top of standard binary serach \n        first,last = -1, -1\n        n = len(nums)\n        if n == 1:\n            return [0,0] if nums[0] == target else [first, last]\n        def binarySerach(isfirst):\n            l = 0\n            r = n - 1\n            found = -1\n            while l <= r:\n                mid = (l+r) // 2\n\n                if nums[mid] == target:\n                    found = mid\n                    if isfirst:\n                        r = mid - 1\n                    else:\n                        l = mid +1\n                elif nums[mid] > target:\n                    r = mid - 1\n                else:\n                    l = mid +1\n            return found\n        \n        first = binarySerach(True)\n        last = binarySerach(False)\n        return [first, last]",
+      "url": "https://prakashsellathurai.com/leetcode-solutions/problems/0034-find-first-and-last-position-of-element-in-sorted-array/",
+      "datePublished": "2026-11-27T11:25:28+05:30",
+      "upvoteCount": 0,
+      "author": {
+        "@type": "Person",
+        "name": "Prakash Sellathurai",
+        "url": "https://github.com/prakashsellathurai"
+      }
+    }
+  }
+}
+</script>

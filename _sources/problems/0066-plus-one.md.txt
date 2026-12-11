@@ -1,0 +1,125 @@
+# 0066-plus-one
+
+
+Try it on <a href='https://leetcode.com/problems/0066-plus-one'>leetcode</a>
+
+## Description
+<div class="description">
+<p>You are given a <strong>large integer</strong> represented as an integer array <code>digits</code>, where each <code>digits[i]</code> is the <code>i<sup>th</sup></code> digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading <code>0</code>&#39;s.</p>
+
+<p>Increment the large integer by one and return <em>the resulting array of digits</em>.</p>
+
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
+
+<div class="example-block">
+<p><strong>Input:</strong> <span class="example-io">digits = [1,2,3]</span></p>
+
+<p><strong>Output:</strong> <span class="example-io">[1,2,4]</span></p>
+
+<p><strong>Explanation:</strong></p>
+
+<p>The array represents the integer 123. Incrementing by one gives 123 + 1 = 124. The last digit is less than 9, so only it changes.</p>
+</div>
+
+<p><strong class="example">Example 2:</strong></p>
+
+<div class="example-block">
+<p><strong>Input:</strong> <span class="example-io">digits = [4,3,2,1]</span></p>
+
+<p><strong>Output:</strong> <span class="example-io">[4,3,2,2]</span></p>
+
+<p><strong>Explanation:</strong></p>
+
+<p>The array represents the integer 4321. Incrementing by one gives 4321 + 1 = 4322. The leading digits are untouched.</p>
+</div>
+
+<p><strong class="example">Example 3:</strong></p>
+
+<div class="example-block">
+<p><strong>Input:</strong> <span class="example-io">digits = [9,9,9,9]</span></p>
+
+<p><strong>Output:</strong> <span class="example-io">[1,0,0,0,0]</span></p>
+
+<p><strong>Explanation:</strong></p>
+
+<p>The array represents the integer 9999. Incrementing by one gives 9999 + 1 = 10000. Every 9 becomes 0 and carries one to the left, and the final carry adds a new leading 1, so the result is one digit longer.</p>
+</div>
+
+<p><strong class="example">Example 4:</strong></p>
+
+<div class="example-block">
+<p><strong>Input:</strong> <span class="example-io">digits = [9]</span></p>
+
+<p><strong>Output:</strong> <span class="example-io">[1,0]</span></p>
+
+<p><strong>Explanation:</strong></p>
+
+<p><strong>​​​​​​​</strong>The array represents the integer 9. Incrementing by one gives 9 + 1 = 10. This is the smallest case where the result is longer than the input.</p>
+</div>
+
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
+
+<ul>
+	<li><code>1 &lt;= digits.length &lt;= 100</code></li>
+	<li><code>0 &lt;= digits[i] &lt;= 9</code></li>
+	<li><code>digits</code> does not contain any leading <code>0</code>&#39;s.</li>
+</ul>
+
+</div>
+
+## Solution(Python)
+```Python
+class Solution:
+    def plusOne(self, digits: list[int]) -> list[int]:
+        # 3 cases
+        # no carry last digit < 9
+        # ripple carry is nine add one to left
+        # all nines 1 + array[0]
+        n = len(digits)
+        for i in range(n-1, -1, -1):
+            if digits[i] < 9:
+                digits[i] += 1
+                return digits
+            digits[i] = 0
+        return [1] + digits
+```
+
+
+## Dry Run
+
+<iframe src="dryrun/" style="width:100%;height:600px;border:1px solid #ddd;border-radius:8px;overflow:hidden;" loading="lazy" sandbox="allow-scripts" title="Interactive Dry Run"></iframe>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "QAPage",
+  "mainEntity": {
+    "@type": "Question",
+    "name": "66. Plus One",
+    "text": "You are given a large integer represented as an integer array digits, where each digits[i] is the ith digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading 0's.\nIncrement the large integer by one and return the resulting array of digits.\n\u00a0\nExample 1:\n\nInput: digits = [1,2,3]\nOutput: [1,2,4]\nExplanation:\nThe array represents the integer 123. Incrementing by one gives 123 + 1 = 124. The last digit is less than 9, so only it changes.\n\nExample 2:\n\nInput: digits = [4,3,2,1]\nOutput: [4,3,2,2]\nExplanation:\nThe array represents the integer 4321. Incrementing by one gives 4321 + 1 = 4322. The leading digits are untouched.\n\nExample 3:\n\nInput: digits = [9,9,9,9]\nOutput: [1,0,0,0,0]\nExplanation:\nThe array represents the integer 9999. Incrementing by one gives 9999 + 1 = 10000. Every 9 becomes 0 and carries one to the left, and the final carry adds a new leading 1, so the result is one digit longer.\n\nExample 4:\n\nInput: digits = [9]\nOutput: [1,0]\nExplanation:\n\u200b\u200b\u200b\u200b\u200b\u200b\u200bThe array represents the integer 9. Incrementing by one gives 9 + 1 = 10. This is the smallest case where the result is longer than the input.\n\n\u00a0\nConstraints:\n\n1 <= digits.length <= 100\n0 <= digits[i] <= 9\ndigits does not contain any leading 0's.\n\n",
+    "url": "https://leetcode.com/problems/0066-plus-one",
+    "answerCount": 1,
+    "datePublished": "2026-12-11T11:08:24+05:30",
+    "author": {
+      "@type": "Organization",
+      "name": "LeetCode",
+      "url": "https://leetcode.com"
+    },
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "class Solution:\n    def plusOne(self, digits: list[int]) -> list[int]:\n        # 3 cases\n        # no carry last digit < 9\n        # ripple carry is nine add one to left\n        # all nines 1 + array[0]\n        n = len(digits)\n        for i in range(n-1, -1, -1):\n            if digits[i] < 9:\n                digits[i] += 1\n                return digits\n            digits[i] = 0\n        return [1] + digits",
+      "url": "https://prakashsellathurai.com/leetcode-solutions/problems/0066-plus-one/",
+      "datePublished": "2026-12-11T11:08:24+05:30",
+      "upvoteCount": 0,
+      "author": {
+        "@type": "Person",
+        "name": "Prakash Sellathurai",
+        "url": "https://github.com/prakashsellathurai"
+      }
+    }
+  }
+}
+</script>

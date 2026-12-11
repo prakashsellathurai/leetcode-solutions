@@ -1,0 +1,99 @@
+# 0009-palindrome-number
+
+
+Try it on <a href='https://leetcode.com/problems/0009-palindrome-number'>leetcode</a>
+
+## Description
+<div class="description">
+<p>Given an integer <code>x</code>, return <code>true</code> if <code>x</code> is a <span data-keyword="palindrome-integer"><strong>palindrome</strong></span>, and <code>false</code> otherwise.</p>
+
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
+
+<pre>
+<strong>Input:</strong> x = 121
+<strong>Output:</strong> true
+<strong>Explanation:</strong> 121 reads as 121 from left to right and from right to left.
+</pre>
+
+<p><strong class="example">Example 2:</strong></p>
+
+<pre>
+<strong>Input:</strong> x = -121
+<strong>Output:</strong> false
+<strong>Explanation:</strong> From left to right, it reads -121. From right to left, it becomes 121-. Therefore it is not a palindrome.
+</pre>
+
+<p><strong class="example">Example 3:</strong></p>
+
+<pre>
+<strong>Input:</strong> x = 10
+<strong>Output:</strong> false
+<strong>Explanation:</strong> Reads 01 from right to left. Therefore it is not a palindrome.
+</pre>
+
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
+
+<ul>
+	<li><code>-2<sup>31</sup>&nbsp;&lt;= x &lt;= 2<sup>31</sup>&nbsp;- 1</code></li>
+</ul>
+
+<p>&nbsp;</p>
+<strong>Follow up:</strong> Could you solve it without converting the integer to a string?
+</div>
+
+## Solution(Python)
+```Python
+class Solution:
+    def isPalindrome(self, x: int) -> bool:
+        # 111 % 10 gives last imteger 
+        # and for first intgeter 
+        # get 
+        if x < 0 or (x % 10 == 0 and x != 0):
+            return False
+        reversed_half = 0
+        while x > reversed_half:
+            reversed_half *= 10
+            reversed_half += x % 10
+            x //= 10
+        return  x == reversed_half or x == reversed_half // 10
+```
+
+
+## Dry Run
+
+<iframe src="dryrun/" style="width:100%;height:600px;border:1px solid #ddd;border-radius:8px;overflow:hidden;" loading="lazy" sandbox="allow-scripts" title="Interactive Dry Run"></iframe>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "QAPage",
+  "mainEntity": {
+    "@type": "Question",
+    "name": "9. Palindrome Number",
+    "text": "Given an integer x, return true if x is a palindrome, and false otherwise.\n\u00a0\nExample 1:\n\nInput: x = 121\nOutput: true\nExplanation: 121 reads as 121 from left to right and from right to left.\n\nExample 2:\n\nInput: x = -121\nOutput: false\nExplanation: From left to right, it reads -121. From right to left, it becomes 121-. Therefore it is not a palindrome.\n\nExample 3:\n\nInput: x = 10\nOutput: false\nExplanation: Reads 01 from right to left. Therefore it is not a palindrome.\n\n\u00a0\nConstraints:\n\n-231\u00a0<= x <= 231\u00a0- 1\n\n\u00a0\nFollow up: Could you solve it without converting the integer to a string?",
+    "url": "https://leetcode.com/problems/0009-palindrome-number",
+    "answerCount": 1,
+    "datePublished": "2026-12-10T19:14:20+05:30",
+    "author": {
+      "@type": "Organization",
+      "name": "LeetCode",
+      "url": "https://leetcode.com"
+    },
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "class Solution:\n    def isPalindrome(self, x: int) -> bool:\n        # 111 % 10 gives last imteger \n        # and for first intgeter \n        # get \n        if x < 0 or (x % 10 == 0 and x != 0):\n            return False\n        reversed_half = 0\n        while x > reversed_half:\n            reversed_half *= 10\n            reversed_half += x % 10\n            x //= 10\n        return  x == reversed_half or x == reversed_half // 10",
+      "url": "https://prakashsellathurai.com/leetcode-solutions/problems/0009-palindrome-number/",
+      "datePublished": "2026-12-10T19:14:20+05:30",
+      "upvoteCount": 0,
+      "author": {
+        "@type": "Person",
+        "name": "Prakash Sellathurai",
+        "url": "https://github.com/prakashsellathurai"
+      }
+    }
+  }
+}
+</script>

@@ -48,17 +48,15 @@ Try it on <a href='https://leetcode.com/problems/0053-maximum-subarray'>leetcode
 ## Solution(Python)
 ```Python
 class Solution:
-    def maxSubArray(self, nums: List[int]) -> int:
-                # Initialize our variables using the first element.
-        current_subarray = max_subarray = nums[0]
-
-        # Start with the 2nd element since we already used the first one.
-        for num in nums[1:]:
-            # If current_subarray is negative, throw it away. Otherwise, keep adding to it.
-            current_subarray = max(num, current_subarray + num)
-            max_subarray = max(max_subarray, current_subarray)
-
-        return max_subarray
+    def maxSubArray(self, nums: list[int]) -> int:
+        return self.kadane(nums)
+    def kadane(self, nums: list[int]) -> int:
+        curSum = 0
+        MaxSum = float('-inf')
+        for num in nums:
+            curSum = max(curSum + num, num)
+            MaxSum = max(curSum, MaxSum)
+        return MaxSum
 ```
 
 
@@ -85,7 +83,7 @@ class Solution:
     },
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "class Solution:\n    def maxSubArray(self, nums: List[int]) -> int:\n                # Initialize our variables using the first element.\n        current_subarray = max_subarray = nums[0]\n\n        # Start with the 2nd element since we already used the first one.\n        for num in nums[1:]:\n            # If current_subarray is negative, throw it away. Otherwise, keep adding to it.\n            current_subarray = max(num, current_subarray + num)\n            max_subarray = max(max_subarray, current_subarray)\n\n        return max_subarray",
+      "text": "class Solution:\n    def maxSubArray(self, nums: list[int]) -> int:\n        return self.kadane(nums)\n    def kadane(self, nums: list[int]) -> int:\n        curSum = 0\n        MaxSum = float('-inf')\n        for num in nums:\n            curSum = max(curSum + num, num)\n            MaxSum = max(curSum, MaxSum)\n        return MaxSum",
       "url": "https://prakashsellathurai.com/leetcode-solutions/problems/0053-maximum-subarray/",
       "datePublished": "2025-10-09T22:04:52+05:30",
       "upvoteCount": 0,

@@ -95,27 +95,40 @@ class Node:
 
 class Solution:
     def construct(self, grid: List[List[int]]) -> 'Node':
-        def dfs(r,c, length):
-            first_val = grid[r][c]
-            is_uniform = True
-            for i in range(r, r + length):
-                for j in range(c, c + length):
-                    if grid[i][j] != first_val:
-                        is_uniform = False
-                        break
-                if not is_uniform:
-                    break
-            if is_uniform:
-                return Node(val=(first_val == 1), isLeaf=True)
-            half = length // 2
-            topLeft = dfs(r, c, half)
-            topRight = dfs(r, c + half, half)
-            bottomLeft = dfs(r + half, c, half)
-            bottomRight = dfs(r + half, c + half, half)
-            return Node(val=True, isLeaf=False, topLeft=topLeft, topRight=topRight, 
-                        bottomLeft=bottomLeft, bottomRight=bottomRight)
+        # 1 
+        # r c size
+        #   out of bounds return None
+        #   size == 1 new node isleaf true ,value
+        #   half
+        #   topleft r , c , half
+        #   topRight r, c + half, half
+        #   bottomLeft r+half, c, half
+        #  bottomRight r+half, c+haf, half
+        #   
+        #  if all  values are same and 3
+        #     return new ly created node
+        # create node and return
+        n = len(grid)
+        def dfs(r,c, size):
+            if  0 > r > n - 1 or 0 > c > n-1:
+                return None
 
-        return dfs(0,0, len(grid))
+            if size == 1:
+                return Node(grid[r][c], 1, None, None, None, None)
+            
+            half = size // 2
+            topleft = dfs(r, c, half)
+            topRight = dfs(r, c + half, half)
+            bottomleft = dfs(r + half, c, half)
+            bottomRight = dfs(r + half, c + half, half)
+
+            if topleft.isLeaf and topRight.isLeaf and bottomleft.isLeaf and bottomRight.isLeaf and (grid[r][c] == topleft.val == topRight.val == bottomleft.val == bottomRight.val):
+                return Node(grid[r][c], 1)
+            return Node(grid[r][c], 0, topleft,topRight, bottomleft, bottomRight)
+
+        return dfs(0,0, n)
+
+        
 ```
 
 
@@ -138,7 +151,7 @@ class Solution:
     },
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "\"\"\"\n# Definition for a QuadTree node.\nclass Node:\n    def __init__(self, val, isLeaf, topLeft, topRight, bottomLeft, bottomRight):\n        self.val = val\n        self.isLeaf = isLeaf\n        self.topLeft = topLeft\n        self.topRight = topRight\n        self.bottomLeft = bottomLeft\n        self.bottomRight = bottomRight\n\"\"\"\n\nclass Solution:\n    def construct(self, grid: List[List[int]]) -> 'Node':\n        def dfs(r,c, length):\n            first_val = grid[r][c]\n            is_uniform = True\n            for i in range(r, r + length):\n                for j in range(c, c + length):\n                    if grid[i][j] != first_val:\n                        is_uniform = False\n                        break\n                if not is_uniform:\n                    break\n            if is_uniform:\n                return Node(val=(first_val == 1), isLeaf=True)\n            half = length // 2\n            topLeft = dfs(r, c, half)\n            topRight = dfs(r, c + half, half)\n            bottomLeft = dfs(r + half, c, half)\n            bottomRight = dfs(r + half, c + half, half)\n            return Node(val=True, isLeaf=False, topLeft=topLeft, topRight=topRight, \n                        bottomLeft=bottomLeft, bottomRight=bottomRight)\n\n        return dfs(0,0, len(grid))",
+      "text": "\"\"\"\n# Definition for a QuadTree node.\nclass Node:\n    def __init__(self, val, isLeaf, topLeft, topRight, bottomLeft, bottomRight):\n        self.val = val\n        self.isLeaf = isLeaf\n        self.topLeft = topLeft\n        self.topRight = topRight\n        self.bottomLeft = bottomLeft\n        self.bottomRight = bottomRight\n\"\"\"\n\nclass Solution:\n    def construct(self, grid: List[List[int]]) -> 'Node':\n        # 1 \n        # r c size\n        #   out of bounds return None\n        #   size == 1 new node isleaf true ,value\n        #   half\n        #   topleft r , c , half\n        #   topRight r, c + half, half\n        #   bottomLeft r+half, c, half\n        #  bottomRight r+half, c+haf, half\n        #   \n        #  if all  values are same and 3\n        #     return new ly created node\n        # create node and return\n        n = len(grid)\n        def dfs(r,c, size):\n            if  0 > r > n - 1 or 0 > c > n-1:\n                return None\n\n            if size == 1:\n                return Node(grid[r][c], 1, None, None, None, None)\n            \n            half = size // 2\n            topleft = dfs(r, c, half)\n            topRight = dfs(r, c + half, half)\n            bottomleft = dfs(r + half, c, half)\n            bottomRight = dfs(r + half, c + half, half)\n\n            if topleft.isLeaf and topRight.isLeaf and bottomleft.isLeaf and bottomRight.isLeaf and (grid[r][c] == topleft.val == topRight.val == bottomleft.val == bottomRight.val):\n                return Node(grid[r][c], 1)\n            return Node(grid[r][c], 0, topleft,topRight, bottomleft, bottomRight)\n\n        return dfs(0,0, n)\n\n        ",
       "url": "https://prakashsellathurai.com/leetcode-solutions/problems/0427-construct-quad-tree/",
       "datePublished": "2026-11-14T20:17:29+05:30",
       "upvoteCount": 0,

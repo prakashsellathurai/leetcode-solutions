@@ -1,0 +1,92 @@
+# 0201-bitwise-and-of-numbers-range
+
+
+Try it on <a href='https://leetcode.com/problems/0201-bitwise-and-of-numbers-range'>leetcode</a>
+
+## Description
+<div class="description">
+<p>Given two integers <code>left</code> and <code>right</code> that represent the range <code>[left, right]</code>, return <em>the bitwise AND of all numbers in this range, inclusive</em>.</p>
+
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
+
+<pre>
+<strong>Input:</strong> left = 5, right = 7
+<strong>Output:</strong> 4
+</pre>
+
+<p><strong class="example">Example 2:</strong></p>
+
+<pre>
+<strong>Input:</strong> left = 0, right = 0
+<strong>Output:</strong> 0
+</pre>
+
+<p><strong class="example">Example 3:</strong></p>
+
+<pre>
+<strong>Input:</strong> left = 1, right = 2147483647
+<strong>Output:</strong> 0
+</pre>
+
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
+
+<ul>
+	<li><code>0 &lt;= left &lt;= right &lt;= 2<sup>31</sup> - 1</code></li>
+</ul>
+
+</div>
+
+## Solution(Python)
+```Python
+class Solution:
+    def rangeBitwiseAnd(self, left: int, right: int) -> int:
+        shift = 0
+        # Strip differing rightmost bits until only the common prefix remains
+        while left < right:
+            left >>= 1
+            right >>= 1
+            shift += 1
+        
+        # Shift the common prefix back into its original position
+        return left << shift
+```
+
+
+## Dry Run
+
+<iframe src="dryrun/" style="width:100%;height:600px;border:1px solid #ddd;border-radius:8px;overflow:hidden;" loading="lazy" sandbox="allow-scripts" title="Interactive Dry Run"></iframe>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "QAPage",
+  "mainEntity": {
+    "@type": "Question",
+    "name": "201. Bitwise AND of Numbers Range",
+    "text": "Given two integers left and right that represent the range [left, right], return the bitwise AND of all numbers in this range, inclusive.\n\u00a0\nExample 1:\n\nInput: left = 5, right = 7\nOutput: 4\n\nExample 2:\n\nInput: left = 0, right = 0\nOutput: 0\n\nExample 3:\n\nInput: left = 1, right = 2147483647\nOutput: 0\n\n\u00a0\nConstraints:\n\n0 <= left <= right <= 231 - 1\n\n",
+    "url": "https://leetcode.com/problems/0201-bitwise-and-of-numbers-range",
+    "answerCount": 1,
+    "datePublished": "2026-12-10T19:07:27+05:30",
+    "author": {
+      "@type": "Organization",
+      "name": "LeetCode",
+      "url": "https://leetcode.com"
+    },
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "class Solution:\n    def rangeBitwiseAnd(self, left: int, right: int) -> int:\n        shift = 0\n        # Strip differing rightmost bits until only the common prefix remains\n        while left < right:\n            left >>= 1\n            right >>= 1\n            shift += 1\n        \n        # Shift the common prefix back into its original position\n        return left << shift",
+      "url": "https://prakashsellathurai.com/leetcode-solutions/problems/0201-bitwise-and-of-numbers-range/",
+      "datePublished": "2026-12-10T19:07:27+05:30",
+      "upvoteCount": 0,
+      "author": {
+        "@type": "Person",
+        "name": "Prakash Sellathurai",
+        "url": "https://github.com/prakashsellathurai"
+      }
+    }
+  }
+}
+</script>
