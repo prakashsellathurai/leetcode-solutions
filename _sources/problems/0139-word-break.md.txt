@@ -1,0 +1,201 @@
+# 0139-word-break
+
+
+Try it on <a href='https://leetcode.com/problems/0139-word-break'>leetcode</a>
+
+## Description
+<div class="description">
+<p>Given a string <code>s</code> and a dictionary of strings <code>wordDict</code>, return <code>true</code> if <code>s</code> can be segmented into a space-separated sequence of one or more dictionary words.</p>
+
+<p><strong>Note</strong> that the same word in the dictionary may be reused multiple times in the segmentation.</p>
+
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
+
+<pre>
+<strong>Input:</strong> s = &quot;leetcode&quot;, wordDict = [&quot;leet&quot;,&quot;code&quot;]
+<strong>Output:</strong> true
+<strong>Explanation:</strong> Return true because &quot;leetcode&quot; can be segmented as &quot;leet code&quot;.
+</pre>
+
+<p><strong class="example">Example 2:</strong></p>
+
+<pre>
+<strong>Input:</strong> s = &quot;applepenapple&quot;, wordDict = [&quot;apple&quot;,&quot;pen&quot;]
+<strong>Output:</strong> true
+<strong>Explanation:</strong> Return true because &quot;applepenapple&quot; can be segmented as &quot;apple pen apple&quot;.
+Note that you are allowed to reuse a dictionary word.
+</pre>
+
+<p><strong class="example">Example 3:</strong></p>
+
+<pre>
+<strong>Input:</strong> s = &quot;catsandog&quot;, wordDict = [&quot;cats&quot;,&quot;dog&quot;,&quot;sand&quot;,&quot;and&quot;,&quot;cat&quot;]
+<strong>Output:</strong> false
+</pre>
+
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
+
+<ul>
+	<li><code>1 &lt;= s.length &lt;= 300</code></li>
+	<li><code>1 &lt;= wordDict.length &lt;= 1000</code></li>
+	<li><code>1 &lt;= wordDict[i].length &lt;= 20</code></li>
+	<li><code>s</code> and <code>wordDict[i]</code> consist of only lowercase English letters.</li>
+	<li>All the strings of <code>wordDict</code> are <strong>unique</strong>.</li>
+</ul>
+
+</div>
+
+## Solution(Python)
+```Python
+class TrieNode:
+    def __init__(self):
+        self.is_word = False
+        self.children = {}
+
+class Solution:
+    def wordBreak(self, s: str, wordDict: list[str]) -> bool:
+        # s = "leetcode", wordDict = ["leet","code"]
+        # 
+        
+        return self.topdownDP(s,wordDict)
+    
+    # Time Complexity: O(2^n)
+    # space Complexity:O(n)
+    def bruteforce(self, s,wordDict ):
+        n = len(s)
+        def can(i):
+            if i == n:
+                return True
+            for word in wordDict:
+                if word  == s[i: i + len(word)]:
+                    if can(i + len(word)):
+                        return True
+            return False
+        return can(0)
+
+
+    # Time Complexity: O(n*.m*L)
+    # space Complexity:O(n)
+    def optimised_bruteforce(self, s,wordDict ):
+        n = len(s)
+        memo = {}
+        def can(i):
+            if i == n:
+                return True
+            if i in memo:
+                return memo[i]
+            for word in wordDict:
+                if word  == s[i: i + len(word)]:
+                    if can(i + len(word)):
+                        memo[i] = True
+                        return memo[i]
+            memo[i] = False
+            return memo[i]
+        return can(0)
+
+    # Time Complexity: O(n* L^2 + k)
+    # space complexity:O(n+k)
+    def topdownDP(self, s,wordDict ):
+
+        n = len(s)
+        memo = {}
+        wordSet = set(wordDict)
+        L = max((len(w) for w in wordDict), default=0)
+        def can(i):
+            if i == n:
+                return True
+            if i in memo:
+                return memo[i]
+            for k in range(1, min(L, n - i) + 1):
+                sub_s = s[i : i + k]
+                if sub_s in wordSet:
+                    if can(i + k):
+                        memo[i] = True
+                        return memo[i]
+            memo[i] = False
+            return memo[i]
+        return can(0)
+
+     # Time Complexity: O(n^3)
+     # Space COmplexity:O(n + m·k)
+    def bottomup(self, s,wordDict ):
+        n = len(s)
+        dp = [False] * (n+1)
+        dp[0] = True
+        wordSet = set(wordDict)
+        for j in range(1, n + 1):
+            for i in range(0, j):
+                if dp[i] and s[i:j] in wordSet:
+                    dp[j] = True
+                    break
+        return dp[n]
+
+#  Time complexity: O(n^2 + m.k)
+# Space COmplexity: (n+mk)
+    def trie(self, s,wordDict ):
+        root = TrieNode()
+        for word in wordDict:
+            curr = root
+            for c in word:
+                if c not in curr.children:
+                    curr.children[c] = TrieNode()
+                curr = curr.children[c]
+
+            curr.is_word = True
+
+        dp = [False] * len(s)
+        for i in range(len(s)):
+            if i == 0 or dp[i - 1]:
+                curr = root
+                for j in range(i, len(s)):
+                    c = s[j]
+                    if c not in curr.children:
+                        # No words exist
+                        break
+
+                    curr = curr.children[c]
+                    if curr.is_word:
+                        dp[j] = True
+
+        return dp[-1]
+```
+
+
+## Dry Run
+
+<iframe src="dryrun/" style="width:100%;height:600px;border:1px solid #ddd;border-radius:8px;overflow:hidden;" loading="lazy" sandbox="allow-scripts" title="Interactive Dry Run"></iframe>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "QAPage",
+  "mainEntity": {
+    "@type": "Question",
+    "name": "139. Word Break",
+    "text": "Given a string s and a dictionary of strings wordDict, return true if s can be segmented into a space-separated sequence of one or more dictionary words.\nNote that the same word in the dictionary may be reused multiple times in the segmentation.\n\u00a0\nExample 1:\n\nInput: s = \"leetcode\", wordDict = [\"leet\",\"code\"]\nOutput: true\nExplanation: Return true because \"leetcode\" can be segmented as \"leet code\".\n\nExample 2:\n\nInput: s = \"applepenapple\", wordDict = [\"apple\",\"pen\"]\nOutput: true\nExplanation: Return true because \"applepenapple\" can be segmented as \"apple pen apple\".\nNote that you are allowed to reuse a dictionary word.\n\nExample 3:\n\nInput: s = \"catsandog\", wordDict = [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]\nOutput: false\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 300\n1 <= wordDict.length <= 1000\n1 <= wordDict[i].length <= 20\ns and wordDict[i] consist of only lowercase English letters.\nAll the strings of wordDict are unique.\n\n",
+    "url": "https://leetcode.com/problems/0139-word-break",
+    "answerCount": 1,
+    "datePublished": "2026-12-12T20:30:19+05:30",
+    "author": {
+      "@type": "Organization",
+      "name": "LeetCode",
+      "url": "https://leetcode.com"
+    },
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "class TrieNode:\n    def __init__(self):\n        self.is_word = False\n        self.children = {}\n\nclass Solution:\n    def wordBreak(self, s: str, wordDict: list[str]) -> bool:\n        # s = \"leetcode\", wordDict = [\"leet\",\"code\"]\n        # \n        \n        return self.topdownDP(s,wordDict)\n    \n    # Time Complexity: O(2^n)\n    # space Complexity:O(n)\n    def bruteforce(self, s,wordDict ):\n        n = len(s)\n        def can(i):\n            if i == n:\n                return True\n            for word in wordDict:\n                if word  == s[i: i + len(word)]:\n                    if can(i + len(word)):\n                        return True\n            return False\n        return can(0)\n\n\n    # Time Complexity: O(n*.m*L)\n    # space Complexity:O(n)\n    def optimised_bruteforce(self, s,wordDict ):\n        n = len(s)\n        memo = {}\n        def can(i):\n            if i == n:\n                return True\n            if i in memo:\n                return memo[i]\n            for word in wordDict:\n                if word  == s[i: i + len(word)]:\n                    if can(i + len(word)):\n                        memo[i] = True\n                        return memo[i]\n            memo[i] = False\n            return memo[i]\n        return can(0)\n\n    # Time Complexity: O(n* L^2 + k)\n    # space complexity:O(n+k)\n    def topdownDP(self, s,wordDict ):\n\n        n = len(s)\n        memo = {}\n        wordSet = set(wordDict)\n        L = max((len(w) for w in wordDict), default=0)\n        def can(i):\n            if i == n:\n                return True\n            if i in memo:\n                return memo[i]\n            for k in range(1, min(L, n - i) + 1):\n                sub_s = s[i : i + k]\n                if sub_s in wordSet:\n                    if can(i + k):\n                        memo[i] = True\n                        return memo[i]\n            memo[i] = False\n            return memo[i]\n        return can(0)\n\n     # Time Complexity: O(n^3)\n     # Space COmplexity:O(n + m\u00b7k)\n    def bottomup(self, s,wordDict ):\n        n = len(s)\n        dp = [False] * (n+1)\n        dp[0] = True\n        wordSet = set(wordDict)\n        for j in range(1, n + 1):\n            for i in range(0, j):\n                if dp[i] and s[i:j] in wordSet:\n                    dp[j] = True\n                    break\n        return dp[n]\n\n#  Time complexity: O(n^2 + m.k)\n# Space COmplexity: (n+mk)\n    def trie(self, s,wordDict ):\n        root = TrieNode()\n        for word in wordDict:\n            curr = root\n            for c in word:\n                if c not in curr.children:\n                    curr.children[c] = TrieNode()\n                curr = curr.children[c]\n\n            curr.is_word = True\n\n        dp = [False] * len(s)\n        for i in range(len(s)):\n            if i == 0 or dp[i - 1]:\n                curr = root\n                for j in range(i, len(s)):\n                    c = s[j]\n                    if c not in curr.children:\n                        # No words exist\n                        break\n\n                    curr = curr.children[c]\n                    if curr.is_word:\n                        dp[j] = True\n\n        return dp[-1]",
+      "url": "https://prakashsellathurai.com/leetcode-solutions/problems/0139-word-break/",
+      "datePublished": "2026-12-12T20:30:19+05:30",
+      "upvoteCount": 0,
+      "author": {
+        "@type": "Person",
+        "name": "Prakash Sellathurai",
+        "url": "https://github.com/prakashsellathurai"
+      }
+    }
+  }
+}
+</script>

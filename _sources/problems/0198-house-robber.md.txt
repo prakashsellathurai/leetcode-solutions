@@ -1,0 +1,107 @@
+# 0198-house-robber
+
+
+Try it on <a href='https://leetcode.com/problems/0198-house-robber'>leetcode</a>
+
+## Description
+<div class="description">
+<p>You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed, the only constraint stopping you from robbing each of them is that adjacent houses have security systems connected and <b>it will automatically contact the police if two adjacent houses were broken into on the same night</b>.</p>
+
+<p>Given an integer array <code>nums</code> representing the amount of money of each house, return <em>the maximum amount of money you can rob tonight <b>without alerting the police</b></em>.</p>
+
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
+
+<pre>
+<strong>Input:</strong> nums = [1,2,3,1]
+<strong>Output:</strong> 4
+<strong>Explanation:</strong> Rob house 1 (money = 1) and then rob house 3 (money = 3).
+Total amount you can rob = 1 + 3 = 4.
+</pre>
+
+<p><strong class="example">Example 2:</strong></p>
+
+<pre>
+<strong>Input:</strong> nums = [2,7,9,3,1]
+<strong>Output:</strong> 12
+<strong>Explanation:</strong> Rob house 1 (money = 2), rob house 3 (money = 9) and rob house 5 (money = 1).
+Total amount you can rob = 2 + 9 + 1 = 12.
+</pre>
+
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
+
+<ul>
+	<li><code>1 &lt;= nums.length &lt;= 100</code></li>
+	<li><code>0 &lt;= nums[i] &lt;= 400</code></li>
+</ul>
+
+</div>
+
+## Solution(Python)
+```Python
+class Solution:
+    def rob(self, nums: list[int]) -> int:
+        # nums = [1,2,3,1]
+        #   1 -> 3 
+        #   not 1 -> 2 ->1
+        # i
+        #  max(nums[i] + prev, prev] )
+        # dp[i] = max(dp[i-1], dp[i-2] + 1)
+        #  nums = [1,2,3,1]
+        # dp = [0 1 0 0 0]
+        # i= 1
+        #   dp[1] = max(0, 0 + 1) = 1
+        #   dp[2] = max(1, 1+ 2) =  
+        n = len(nums)
+        if n <= 2:
+            return max(nums)
+
+        f = nums[0]
+        s = max(nums[0], nums[1])
+
+        for i in range(3, n+1):
+            c = max(s, f + nums[i-1])
+            f = s
+            s = c
+        return c
+                
+```
+
+
+## Dry Run
+
+<iframe src="dryrun/" style="width:100%;height:600px;border:1px solid #ddd;border-radius:8px;overflow:hidden;" loading="lazy" sandbox="allow-scripts" title="Interactive Dry Run"></iframe>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "QAPage",
+  "mainEntity": {
+    "@type": "Question",
+    "name": "198. House Robber",
+    "text": "You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed, the only constraint stopping you from robbing each of them is that adjacent houses have security systems connected and it will automatically contact the police if two adjacent houses were broken into on the same night.\nGiven an integer array nums representing the amount of money of each house, return the maximum amount of money you can rob tonight without alerting the police.\n\u00a0\nExample 1:\n\nInput: nums = [1,2,3,1]\nOutput: 4\nExplanation: Rob house 1 (money = 1) and then rob house 3 (money = 3).\nTotal amount you can rob = 1 + 3 = 4.\n\nExample 2:\n\nInput: nums = [2,7,9,3,1]\nOutput: 12\nExplanation: Rob house 1 (money = 2), rob house 3 (money = 9) and rob house 5 (money = 1).\nTotal amount you can rob = 2 + 9 + 1 = 12.\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 100\n0 <= nums[i] <= 400\n\n",
+    "url": "https://leetcode.com/problems/0198-house-robber",
+    "answerCount": 1,
+    "datePublished": "2026-12-11T16:59:05+05:30",
+    "author": {
+      "@type": "Organization",
+      "name": "LeetCode",
+      "url": "https://leetcode.com"
+    },
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "class Solution:\n    def rob(self, nums: list[int]) -> int:\n        # nums = [1,2,3,1]\n        #   1 -> 3 \n        #   not 1 -> 2 ->1\n        # i\n        #  max(nums[i] + prev, prev] )\n        # dp[i] = max(dp[i-1], dp[i-2] + 1)\n        #  nums = [1,2,3,1]\n        # dp = [0 1 0 0 0]\n        # i= 1\n        #   dp[1] = max(0, 0 + 1) = 1\n        #   dp[2] = max(1, 1+ 2) =  \n        n = len(nums)\n        if n <= 2:\n            return max(nums)\n\n        f = nums[0]\n        s = max(nums[0], nums[1])\n\n        for i in range(3, n+1):\n            c = max(s, f + nums[i-1])\n            f = s\n            s = c\n        return c\n                ",
+      "url": "https://prakashsellathurai.com/leetcode-solutions/problems/0198-house-robber/",
+      "datePublished": "2026-12-11T16:59:05+05:30",
+      "upvoteCount": 0,
+      "author": {
+        "@type": "Person",
+        "name": "Prakash Sellathurai",
+        "url": "https://github.com/prakashsellathurai"
+      }
+    }
+  }
+}
+</script>

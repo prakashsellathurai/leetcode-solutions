@@ -1,0 +1,115 @@
+# 0050-powx-n
+
+
+Try it on <a href='https://leetcode.com/problems/0050-powx-n'>leetcode</a>
+
+## Description
+<div class="description">
+<p>Implement <a href="http://www.cplusplus.com/reference/valarray/pow/" target="_blank">pow(x, n)</a>, which calculates <code>x</code> raised to the power <code>n</code> (i.e., <code>x<sup>n</sup></code>).</p>
+
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
+
+<pre>
+<strong>Input:</strong> x = 2.00000, n = 10
+<strong>Output:</strong> 1024.00000
+</pre>
+
+<p><strong class="example">Example 2:</strong></p>
+
+<pre>
+<strong>Input:</strong> x = 2.10000, n = 3
+<strong>Output:</strong> 9.26100
+</pre>
+
+<p><strong class="example">Example 3:</strong></p>
+
+<pre>
+<strong>Input:</strong> x = 2.00000, n = -2
+<strong>Output:</strong> 0.25000
+<strong>Explanation:</strong> 2<sup>-2</sup> = 1/2<sup>2</sup> = 1/4 = 0.25
+</pre>
+
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
+
+<ul>
+	<li><code>-100.0 &lt; x &lt; 100.0</code></li>
+	<li><code>-2<sup>31</sup> &lt;= n &lt;= 2<sup>31</sup>-1</code></li>
+	<li><code>n</code> is an integer.</li>
+	<li>Either <code>x</code> is not zero or <code>n &gt; 0</code>.</li>
+	<li><code>-10<sup>4</sup> &lt;= x<sup>n</sup> &lt;= 10<sup>4</sup></code></li>
+</ul>
+
+</div>
+
+## Solution(Python)
+```Python
+class Solution:
+    def myPow(self, x: float, n: int) -> float:
+        # 
+        return self.optimal(x,n)
+    
+    def linear(self, x: float, n: int) -> float:
+        if n == 0:
+            return 1
+        if  n == 1:
+            return x
+        if n > 0 :
+            return x * self.myPow(x, n-1)
+        else:
+            return (1/x )* self.myPow(1/x, (-n)-1)
+        
+    def optimal(self, x: float, n: int) -> float:
+        def fast(base, exp):
+            if exp == 0.0:
+                return 1.0
+            half = fast(base, exp // 2)
+            
+            # If exp is even: base^exp = half * half
+            if exp % 2 == 0:
+                return half * half
+            # If exp is odd: base^exp = half * half * base
+            else:
+                return half * half * base        
+        res = fast(x, abs(n))
+        return 1.0 / res if n < 0 else res
+```
+
+
+## Dry Run
+
+<iframe src="dryrun/" style="width:100%;height:600px;border:1px solid #ddd;border-radius:8px;overflow:hidden;" loading="lazy" sandbox="allow-scripts" title="Interactive Dry Run"></iframe>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "QAPage",
+  "mainEntity": {
+    "@type": "Question",
+    "name": "50. Pow(x, n)",
+    "text": "Implement pow(x, n), which calculates x raised to the power n (i.e., xn).\n\u00a0\nExample 1:\n\nInput: x = 2.00000, n = 10\nOutput: 1024.00000\n\nExample 2:\n\nInput: x = 2.10000, n = 3\nOutput: 9.26100\n\nExample 3:\n\nInput: x = 2.00000, n = -2\nOutput: 0.25000\nExplanation: 2-2 = 1/22 = 1/4 = 0.25\n\n\u00a0\nConstraints:\n\n-100.0 < x < 100.0\n-231 <= n <= 231-1\nn is an integer.\nEither x is not zero or n > 0.\n-104 <= xn <= 104\n\n",
+    "url": "https://leetcode.com/problems/0050-powx-n",
+    "answerCount": 1,
+    "datePublished": "2026-12-11T11:50:49+05:30",
+    "author": {
+      "@type": "Organization",
+      "name": "LeetCode",
+      "url": "https://leetcode.com"
+    },
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        # \n        return self.optimal(x,n)\n    \n    def linear(self, x: float, n: int) -> float:\n        if n == 0:\n            return 1\n        if  n == 1:\n            return x\n        if n > 0 :\n            return x * self.myPow(x, n-1)\n        else:\n            return (1/x )* self.myPow(1/x, (-n)-1)\n        \n    def optimal(self, x: float, n: int) -> float:\n        def fast(base, exp):\n            if exp == 0.0:\n                return 1.0\n            half = fast(base, exp // 2)\n            \n            # If exp is even: base^exp = half * half\n            if exp % 2 == 0:\n                return half * half\n            # If exp is odd: base^exp = half * half * base\n            else:\n                return half * half * base        \n        res = fast(x, abs(n))\n        return 1.0 / res if n < 0 else res",
+      "url": "https://prakashsellathurai.com/leetcode-solutions/problems/0050-powx-n/",
+      "datePublished": "2026-12-11T11:50:49+05:30",
+      "upvoteCount": 0,
+      "author": {
+        "@type": "Person",
+        "name": "Prakash Sellathurai",
+        "url": "https://github.com/prakashsellathurai"
+      }
+    }
+  }
+}
+</script>
