@@ -1,0 +1,144 @@
+# 0120-triangle
+
+
+Try it on <a href='https://leetcode.com/problems/0120-triangle'>leetcode</a>
+
+## Description
+<div class="description">
+<p>Given a <code>triangle</code> array, return <em>the minimum path sum from top to bottom</em>.</p>
+
+<p>For each step, you may move to an adjacent number of the row below. More formally, if you are on index <code>i</code> on the current row, you may move to either index <code>i</code> or index <code>i + 1</code> on the next row.</p>
+
+<p>&nbsp;</p>
+<p><strong class="example">Example 1:</strong></p>
+
+<pre>
+<strong>Input:</strong> triangle = [[2],[3,4],[6,5,7],[4,1,8,3]]
+<strong>Output:</strong> 11
+<strong>Explanation:</strong> The triangle looks like:
+   <u>2</u>
+  <u>3</u> 4
+ 6 <u>5</u> 7
+4 <u>1</u> 8 3
+The minimum path sum from top to bottom is 2 + 3 + 5 + 1 = 11 (underlined above).
+</pre>
+
+<p><strong class="example">Example 2:</strong></p>
+
+<pre>
+<strong>Input:</strong> triangle = [[-10]]
+<strong>Output:</strong> -10
+</pre>
+
+<p>&nbsp;</p>
+<p><strong>Constraints:</strong></p>
+
+<ul>
+	<li><code>1 &lt;= triangle.length &lt;= 200</code></li>
+	<li><code>triangle[0].length == 1</code></li>
+	<li><code>triangle[i].length == triangle[i - 1].length + 1</code></li>
+	<li><code>-10<sup>4</sup> &lt;= triangle[i][j] &lt;= 10<sup>4</sup></code></li>
+</ul>
+
+<p>&nbsp;</p>
+<strong>Follow up:</strong> Could you&nbsp;do this using only <code>O(n)</code> extra space, where <code>n</code> is the total number of rows in the triangle?
+</div>
+
+## Solution(Python)
+```Python
+class Solution:
+    def minimumTotal(self, triangle: list[list[int]]) -> int:
+        #  triangle = [[2],[3,4],[6,5,7],[4,1,8,3]]
+        # [2] [3 4]
+        #  2 + 3 or 2 +4 
+        #   j   j or j +1
+        #  i,j = t[i][j] + min(t[i+1][i], t[i+1][i+1]) 
+        # recursive 
+        #  add cahcing
+        #   i,j 
+        #     if i == n
+        #        return  t[i][j] 
+        #     return t[i][j] + min(t[i+1][i], t[i+1][i+1)
+        # dp = m*n
+        # for 
+         
+        return self.bottomupoptimised(triangle)
+
+    # Time complexity: O(n^2)
+    # Space Complexity: O(n^2)
+    def topdown(self, triangle):
+        n = len(triangle)
+        memo = {}
+        def f(i,j):
+            if  i >= n:
+                return 0
+            if (i,j)  in memo:
+                return memo[(i,j)]
+            val = triangle[i][j] + min(f(i+1, j), f(i+1, j+1))
+            memo[(i,j)] = val
+            return memo[(i,j)]
+        return f(0,0)
+
+
+    # Time complexity: O(n^2)
+    # Space Complexity: O(n^2)
+    def bottomup(self, triangle):
+        n = len(triangle)
+        dp = [[0] * (i+1) for i in range(n)]
+        dp[-1] = triangle[-1][:]
+
+        for i in range(n-2, -1, -1):
+            for j in range(i+1):
+                dp[i][j] = triangle[i][j] + min(dp[i+1][j], dp[i+1][j+1])
+        return dp[0][0]
+
+    # Time complexity: O(n^2)
+    # Space Complexity: O(n)
+    def bottomupoptimised(self, triangle):
+        n = len(triangle)
+        dp = triangle[-1][:]
+
+        for i in range(n-2, -1, -1):
+            for j in range(i+1):
+                dp[j] = triangle[i][j] + min(dp[j], dp[j+1])
+        return dp[0]
+
+```
+
+
+## Dry Run
+
+<iframe src="dryrun/" style="width:100%;height:600px;border:1px solid #ddd;border-radius:8px;overflow:hidden;" loading="lazy" sandbox="allow-scripts" title="Interactive Dry Run"></iframe>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "QAPage",
+  "mainEntity": {
+    "@type": "Question",
+    "name": "120. Triangle",
+    "text": "Given a triangle array, return the minimum path sum from top to bottom.\nFor each step, you may move to an adjacent number of the row below. More formally, if you are on index i on the current row, you may move to either index i or index i + 1 on the next row.\n\u00a0\nExample 1:\n\nInput: triangle = [[2],[3,4],[6,5,7],[4,1,8,3]]\nOutput: 11\nExplanation: The triangle looks like:\n   2\n  3 4\n 6 5 7\n4 1 8 3\nThe minimum path sum from top to bottom is 2 + 3 + 5 + 1 = 11 (underlined above).\n\nExample 2:\n\nInput: triangle = [[-10]]\nOutput: -10\n\n\u00a0\nConstraints:\n\n1 <= triangle.length <= 200\ntriangle[0].length == 1\ntriangle[i].length == triangle[i - 1].length + 1\n-104 <= triangle[i][j] <= 104\n\n\u00a0\nFollow up: Could you\u00a0do this using only O(n) extra space, where n is the total number of rows in the triangle?",
+    "url": "https://leetcode.com/problems/0120-triangle",
+    "answerCount": 1,
+    "datePublished": "2026-12-18T18:51:55+05:30",
+    "author": {
+      "@type": "Organization",
+      "name": "LeetCode",
+      "url": "https://leetcode.com"
+    },
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "class Solution:\n    def minimumTotal(self, triangle: list[list[int]]) -> int:\n        #  triangle = [[2],[3,4],[6,5,7],[4,1,8,3]]\n        # [2] [3 4]\n        #  2 + 3 or 2 +4 \n        #   j   j or j +1\n        #  i,j = t[i][j] + min(t[i+1][i], t[i+1][i+1]) \n        # recursive \n        #  add cahcing\n        #   i,j \n        #     if i == n\n        #        return  t[i][j] \n        #     return t[i][j] + min(t[i+1][i], t[i+1][i+1)\n        # dp = m*n\n        # for \n         \n        return self.bottomupoptimised(triangle)\n\n    # Time complexity: O(n^2)\n    # Space Complexity: O(n^2)\n    def topdown(self, triangle):\n        n = len(triangle)\n        memo = {}\n        def f(i,j):\n            if  i >= n:\n                return 0\n            if (i,j)  in memo:\n                return memo[(i,j)]\n            val = triangle[i][j] + min(f(i+1, j), f(i+1, j+1))\n            memo[(i,j)] = val\n            return memo[(i,j)]\n        return f(0,0)\n\n\n    # Time complexity: O(n^2)\n    # Space Complexity: O(n^2)\n    def bottomup(self, triangle):\n        n = len(triangle)\n        dp = [[0] * (i+1) for i in range(n)]\n        dp[-1] = triangle[-1][:]\n\n        for i in range(n-2, -1, -1):\n            for j in range(i+1):\n                dp[i][j] = triangle[i][j] + min(dp[i+1][j], dp[i+1][j+1])\n        return dp[0][0]\n\n    # Time complexity: O(n^2)\n    # Space Complexity: O(n)\n    def bottomupoptimised(self, triangle):\n        n = len(triangle)\n        dp = triangle[-1][:]\n\n        for i in range(n-2, -1, -1):\n            for j in range(i+1):\n                dp[j] = triangle[i][j] + min(dp[j], dp[j+1])\n        return dp[0]\n",
+      "url": "https://prakashsellathurai.com/leetcode-solutions/problems/0120-triangle/",
+      "datePublished": "2026-12-18T18:51:55+05:30",
+      "upvoteCount": 0,
+      "author": {
+        "@type": "Person",
+        "name": "Prakash Sellathurai",
+        "url": "https://github.com/prakashsellathurai"
+      }
+    }
+  }
+}
+</script>
